@@ -190,13 +190,13 @@ $("#ft").innerHTML=e?`<p><b>LENSYFILM.ÉLITE</b><br>Jagtial, Telangana · Limite
 function lnDraw(){const li=$(".logo img");li.src=E()?LOGOE:LOGO;li.classList.toggle("e",E());$("#ln").innerHTML=`<a href="#standard" class="${E()?"":"on"}">Standard</a><a href="#elite" class="${E()?"on":""}">ÉLITE</a>`}
 function reveal(){const r=[...document.querySelectorAll(".rv")];if(!("IntersectionObserver"in window)){r.forEach(x=>x.classList.add("in"));return}const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}}),{threshold:.12});r.forEach(x=>o.observe(x))}
 
-const SB={url:"",key:""},DEMO=!SB.url;
+const SB={url:"https://xyhxjzuvkaehuhcfolzv.supabase.co",key:"sb_publishable_A2Qc7N39pwgnqJHLiqExcQ_EFIvDpr_"},DEMO=!SB.url;
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},SL=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const ss=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const todayS=()=>{const d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())};
 const rid=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint32Array(6);crypto.getRandomValues(r);return[...r].map(x=>a[x%32]).join("")};
 const pin4=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%10000).padStart(4,"0");
-const rpc=async(fn,a)=>{const r=await fetch(SB.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},body:JSON.stringify(a)});const j=await r.json().catch(()=>({message:"Network error"}));if(!r.ok)throw new Error(j.message||"Request failed");return j};
+const rpc=async(fn,a)=>{const r=await fetch(SB.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB.key,...(SB.key.startsWith("sb_")?{}:{Authorization:"Bearer "+SB.key}),"Content-Type":"application/json"},body:JSON.stringify(a)});const j=await r.json().catch(()=>({message:"Network error"}));if(!r.ok)throw new Error(j.message||"Request failed");return j};
 const PH=s=>String(s||"").replace(/\D/g,"").slice(-10);
 const API=DEMO?{async create(){return{id:newId(),pin:""}},async status(){return null}}:{create:b=>rpc("create_booking",{p:b}),status:(id,pin)=>rpc("booking_status",{p_id:id,p_pin:pin}),plogin:(ph,pin)=>rpc("partner_login",{p_phone:ph,p_pin:pin}),plist:(ph,pin)=>rpc("partner_list",{p_phone:ph,p_pin:pin}),pstart:(ph,pin,ref,id,cp)=>rpc("partner_start",{p_phone:ph,p_pin:pin,p_ref:ref,p_id:id,p_cpin:cp}),pfinish:(ph,pin,ref)=>rpc("partner_finish",{p_phone:ph,p_pin:pin,p_ref:ref}),alist:c=>rpc("admin_list",{p_code:c}),aconfirm:(c,id)=>rpc("admin_confirm",{p_code:c,p_id:id})};
 const demoNote=()=>"";
