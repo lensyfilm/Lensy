@@ -71,7 +71,7 @@ box-sizing:border-box;color-scheme:dark}
 --c1:#fbe7a1;--c2:#d9a93f;--c3:#a87a2a;--glow:#8a6420;--gold:#e9c56a;--on:#140e02;
 --grad:linear-gradient(110deg,#fbe7a1,#d9a93f 40%,#96691f 68%,#f3d27a);--wd:105%;--tilt:italic}
 *,*::before,*::after{box-sizing:inherit}
-html{background:var(--bg);scroll-padding-top:70px}
+html{background:var(--bg);scroll-padding-top:70px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
 h1,h2,h3{font-family:var(--disp);font-stretch:var(--wd);font-style:var(--tilt);font-weight:800;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(2.5rem,11vw,5rem);letter-spacing:-.005em}h2{font-size:clamp(1.8rem,7vw,2.7rem)}h3{font-size:1.4rem}
@@ -86,6 +86,7 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px
 .logo{margin-right:auto}.logo img{height:36px;width:auto;display:block;max-width:100%}.logo img.e{height:30px;max-width:52vw;object-fit:contain}
 .ln{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}.ln a{padding:5px 10px;border-radius:999px;font:700 12px Manrope,sans-serif;text-decoration:none;color:var(--mut)}.ln a.on{background:var(--grad);color:var(--on)}
 #nav{display:none}
+header:has(#nav.open){backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);z-index:31}
 #nav a{text-decoration:none;color:var(--ink)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;height:calc(var(--bar) + env(safe-area-inset-bottom,0px));padding:0 6px env(safe-area-inset-bottom,0px);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 .tabbar a,.tabbar button{height:var(--bar);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 11px Manrope,sans-serif;text-decoration:none;color:var(--mut);background:none;border:0;padding:0;cursor:pointer;position:relative}
@@ -109,7 +110,7 @@ footer{color:var(--mut);padding:30px 18px calc(var(--bar) + 90px);font-size:14px
 @media(min-width:900px){.fab{bottom:18px;right:18px}}
 
 /* hero */
-.hero{position:relative;margin:0 -18px;padding:40px 18px 10px;isolation:isolate}
+.hero{overflow-x:clip;position:relative;margin:0 -18px;padding:40px 18px 10px;isolation:isolate}
 .hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
 .hero::before{width:320px;height:320px;top:-90px;left:-110px;background:var(--glow);opacity:.55;animation:drift 11s ease-in-out infinite alternate}
 .hero::after{width:300px;height:300px;top:60px;right:-130px;background:var(--c3);opacity:.34;animation:drift 9s ease-in-out infinite alternate-reverse}
@@ -529,7 +530,7 @@ aclear(id){const b=bk(id);if(confirm("Clear "+id+"?"+(b.total>b.paid&&b.status!=
 arestore(id){act("restore",{id},"Restored.")},
 adelete(id){if(confirm("Delete "+id+" forever? This can’t be undone."))act("delete",{id},"Deleted.")},
 acleardone(){if(confirm("Clear all paid completed shoots and cancelled bookings?"))act("clear_done",{},"Cleared.")},
-async csave(){const f=st.f;if(await act("save_coupon",{code:f.cp_code,kind:f.cp_kind,value:String(f.cp_value),max_uses:String(f.cp_max),per_phone:String(f.cp_pp),min_total:String(f.cp_min),expires:f.cp_exp,line:f.cp_line,active:f.cp_on==="true"},"Coupon saved."))cform();draw(1)},
+async csave(){const f=st.f,v=Number(f.cp_value);if(!(v>0)||(f.cp_kind==="percent"&&v>100)){fail(new Error(f.cp_kind==="percent"?"Fill the Discount box with a number from 1 to 100.":"Fill the Discount box with an amount above 0."));draw(1);return}if(await act("save_coupon",{code:f.cp_code,kind:f.cp_kind,value:String(f.cp_value),max_uses:String(f.cp_max),per_phone:String(f.cp_pp),min_total:String(f.cp_min),expires:f.cp_exp,line:f.cp_line,active:f.cp_on==="true"},"Coupon saved."))cform();draw(1)},
 cnew(){cform();draw(1)},
 cedit(code){cform(st.ad.coupons.find(c=>c.code===code));st.pm=null;draw()},
 cdel(code){if(confirm("Delete coupon "+code+"?"))act("delete_coupon",{code},"Coupon deleted.")},
